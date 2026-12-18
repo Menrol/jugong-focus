@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugong Focus — a cat who won't clock out until it's 100%</title>
+<meta name="description" content="A cozy focus timer with Jugong, the orange cat coworker. Focus 25 minutes, clean one satisfying scene on your break.">
+<style>
+:root{--cream:#fff6ea;--orange:#ff8a2a;--deep:#e86a00;--ink:#3a2a1c;--green:#7fb069;--card:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--deep)}
+.lang button{border:1px solid #e5d5bd;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+.lang button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:36px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font-size:42px;line-height:1.15;margin:0 0 14px}h1 em{color:var(--deep);font-style:normal}
+.sub{font-size:18px;line-height:1.6;color:#6b5540}
+.cta{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin-top:18px}
+.cta small{font-weight:600;opacity:.9}
+.stage{background:var(--card);border:1px solid #f0e0c4;border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 32px rgba(200,130,40,.12)}
+.timer{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.mode{color:var(--green);font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.tbtns button{border:0;border-radius:999px;padding:10px 22px;margin:6px;cursor:pointer;font-weight:700;background:#ffe9d2}
+.tbtns button.primary{background:var(--orange);color:#fff}
+section{margin-top:56px}h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid #f0e0c4;border-radius:18px;padding:20px;line-height:1.6}
+.price{font-size:36px;font-weight:800}.strike{text-decoration:line-through;color:#b09a80;font-size:20px}
+iframe{width:100%;max-width:420px;height:720px;border:1px solid #f0e0c4;border-radius:20px;background:#10263b}
+.center{text-align:center}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+input[type=email]{padding:13px 18px;border-radius:999px;border:1px solid #e5d5bd;min-width:260px;font-size:16px}
+form button{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-weight:800;cursor:pointer}
+.note{color:#8a7259;font-size:14px;line-height:1.6}
+footer{margin-top:64px;color:#a68d70;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo">🐱 Jugong <span>Focus</span></div>
+  <div class="lang"><button id="btnEn" class="on" onclick="setLang('en')">EN</button>
+  <button id="btnZh" onclick="setLang('zh')">繁中</button></div>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1 data-en="The cat who won't clock out until it's <em>100%</em>."
+        data-zh="差一點，就<em>不肯下班</em>的貓。"></h1>
+    <p class="sub" data-en="Jugong sits at the next desk and focuses with you for 25 minutes. When the timer ends, you both take a break — and clean one deeply satisfying scene to 100%."
+       data-zh="橘工坐在你隔壁工位，陪你專注 25 分鐘。時間到，一起休息——把一個髒兮兮的場景擦到 100%，蓋章下班。"></p>
+    <a class="cta" href="#reserve" onclick="track('cta_click')"><span data-en="Reserve early bird" data-zh="預約早鳥價"></span> $9.99 <small data-en="(regular $14.99)" data-zh="（正式價 $14.99）"></small></a>
+    <p class="note" data-en="One-time purchase. No subscription. Launching soon as a browser extension + mobile app."
+       data-zh="一次買斷，不訂閱。瀏覽器插件 + 手機版即將推出。"></p>
+  </div>
+  <div class="stage">
+    <!-- Jugong: CSS/SVG placeholder until final artwork is archived -->
+    <svg width="220" height="200" viewBox="0 0 220 200" role="img" aria-label="Jugong the orange cat">
+      <ellipse cx="110" cy="178" rx="62" ry="12" fill="#f3e2c7"/>
+      <path d="M62 58 L50 18 L88 38 Z" fill="#ff9a3d"/><path d="M158 58 L170 18 L132 38 Z" fill="#ff9a3d"/>
+      <path d="M64 50 L58 28 L80 40 Z" fill="#ffd9b0"/><path d="M156 50 L162 28 L140 40 Z" fill="#ffd9b0"/>
+      <circle cx="110" cy="86" r="56" fill="#ffb066"/>
+      <path d="M54 86 a56 56 0 0 0 112 0 a56 44 0 0 1 -112 0" fill="#fff6ea"/>
+      <path d="M88 34 q4 10 0 18 M110 30 q4 10 0 18 M132 34 q4 10 0 18" stroke="#e86a00" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="84" r="6" fill="#3a2a1c"/><circle cx="132" cy="84" r="6" fill="#3a2a1c"/>
+      <path d="M104 98 q6 5 12 0" stroke="#3a2a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="110" cy="152" rx="46" ry="30" fill="#ffb066"/>
+      <ellipse cx="110" cy="158" rx="26" ry="20" fill="#fff6ea"/>
+      <rect x="96" y="128" width="28" height="20" rx="4" fill="#ff7a00"/>
+      <circle cx="110" cy="138" r="5" fill="#fff"/>
+    </svg>
+    <div class="mode" id="modeLabel">Focus</div>
+    <div class="timer" id="timer">25:00</div>
+    <div class="tbtns">
+      <button class="primary" id="startBtn" onclick="toggleTimer()">▶ Start</button>
+      <button onclick="resetTimer()">↺ Reset</button>
+      <button onclick="setMode('break')">☕ <span data-en="Break 5:00" data-zh="休息 5:00"></span></button>
+    </div>
+    <p class="note" data-en="Try it: start the timer. Jugong is watching."
+       data-zh="試試看：按下開始，橘工盯著你。"></p>
+  </div>
+</div>
+
+<section>
+  <h2 data-en="Your break, but satisfying" data-zh="休息時間，也要擦到 100%"></h2>
+  <p class="sub" data-en="This is a real playable level from our cleaning game. Drag the tools: vacuum → foam → brush → extract."
+     data-zh="這是我們清潔遊戲的一關真實玩法。拖動工具：吸塵 → 泡沫 → 刷洗 → 抽吸。"></p>
+  <div class="center"><iframe src="demo/index.html" title="Last Train cleaning demo" loading="lazy"></iframe></div>
+</section>
+
+<section>
+  <div class="grid">
+    <div class="card"><h3 data-en="🧑‍💻 Focus together" data-zh="🧑‍💻 一起專注"></h3>
+      <p data-en="Jugong works beside you. If you wander off, he notices."
+         data-zh="橘工在隔壁認真上班，你摸魚他會發現。"></p></div>
+    <div class="card"><h3 data-en="🧽 Clean to 100%" data-zh="🧽 擦到 100%"></h3>
+      <p data-en="Every break ends with a before/after stamp. No 99% allowed."
+         data-zh="每次休息都以 before/after 蓋章收尾，不准停在 99%。"></p></div>
+    <div class="card"><h3 data-en="💸 Buy once" data-zh="💸 一次買斷"></h3>
+      <p data-en="$9.99 early bird, $14.99 regular. Yours forever."
+         data-zh="早鳥 $9.99，正式 $14.99，買了就是你的。"></p></div>
+  </div>
+</section>
+
+<section id="reserve" class="center">
+  <h2 data-en="Reserve your early-bird spot" data-zh="預約早鳥名額"></h2>
+  <div class="price">$9.99 <span class="strike">$14.99</span></div>
+  <!-- Email capture: no backend yet. Replace action with a free Formspree endpoint
+       (https://formspree.io/f/XXXX) once created; mailto fallback opens the visitor's mail app. -->
+  <form id="reserveForm" action="mailto:menrol.dev@gmail.com" method="post" enctype="text/plain" onsubmit="return reserve(event)">
+    <input type="email" name="email" id="email" required placeholder="you@example.com">
+    <button type="submit" data-en="Reserve $9.99" data-zh="預約 $9.99"></button>
+  </form>
+  <p class="note" id="reserveNote" data-en="No spam. One email when we launch, with your early-bird link."
+     data-zh="不寄垃圾信。上線時寄一封信，附你的早鳥連結。"></p>
+</section>
+
+<footer>© 2026 Jugong Focus · <span data-en="Made by an indie dev and one very serious cat."
+data-zh="獨立開發者與一隻非常認真的貓製作。"></span></footer>
+</div>
+
+<script>
+// ---- stats: local counters + UTM capture (aggregate via GoatCounter once enabled) ----
+function track(ev){
+  try{
+    var s=JSON.parse(localStorage.getItem('jugong_focus_stats')||'{}');
+    s[ev]=(s[ev]||0)+1; s.last_at=new Date().toISOString();
+    localStorage.setItem('jugong_focus_stats',JSON.stringify(s));
+  }catch(e){}
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,event:true});
+}
+(function(){
+  var q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
+    if(q.get(k))try{localStorage.setItem('jugong_'+k,q.get(k))}catch(e){}
+  });
+  track('pageview');
+})();
+// To enable aggregate stats: create a free GoatCounter site and uncomment:
+// var s=document.createElement('script');s.async=true;
+// s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://YOURCODE.goatcounter.com/count';
+// document.head.appendChild(s);
+
+// ---- i18n ----
+var lang='en';
+function setLang(l){
+  lang=l;document.documentElement.lang=(l==='zh'?'zh-Hant':'en');
+  document.getElementById('btnEn').classList.toggle('on',l==='en');
+  document.getElementById('btnZh').classList.toggle('on',l==='zh');
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    el.innerHTML=el.getAttribute(l==='zh'?'data-zh':'data-en');
+  });
+  document.getElementById('modeLabel').textContent=(mode==='focus'?'Focus':(l==='zh'?'休息':'Break'));
+  document.getElementById('startBtn').textContent=running?(l==='zh'?'⏸ 暫停':'⏸ Pause'):(l==='zh'?'▶ 開始':'▶ Start');
+  track('lang_'+l);
+}
+
+// ---- pomodoro demo ----
+var total=25*60,left=total,running=false,tick=null,mode='focus';
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){document.getElementById('timer').textContent=fmt(left)}
+function toggleTimer(){
+  running=!running;
+  document.getElementById('startBtn').textContent=running?(lang==='zh'?'⏸ 暫停':'⏸ Pause'):(lang==='zh'?'▶ 開始':'▶ Start');
+  if(running){track('timer_start');tick=setInterval(function(){
+    if(left>0){left--;render()}else{clearInterval(tick);running=false;
+      document.getElementById('startBtn').textContent=lang==='zh'?'▶ 開始':'▶ Start';
+      track('timer_done');alert(mode==='focus'?(lang==='zh'?'專注完成！去擦一關休息吧 🧽':'Focus done! Go clean one scene 🧽'):(lang==='zh'?'休息結束，橘工回工位了':'Break over — back to work'));}
+  },1000)}else clearInterval(tick);
+}
+function resetTimer(){clearInterval(tick);running=false;left=total;render();
+  document.getElementById('startBtn').textContent=lang==='zh'?'▶ 開始':'▶ Start';}
+function setMode(m){mode=m;total=(m==='focus'?25:5)*60;resetTimer();
+  document.getElementById('modeLabel').textContent=(m==='focus'?'Focus':(lang==='zh'?'休息':'Break'));track('mode_'+m);}
+
+// ---- reserve ----
+function reserve(e){
+  track('reserve_click');
+  var email=document.getElementById('email').value;
+  try{localStorage.setItem('jugong_reserve_email',email)}catch(err){}
+  // mailto fallback: prefill subject/body so the signup lands in the inbox
+  location.href='mailto:menrol.dev@gmail.com?subject='+encodeURIComponent('Jugong Focus early bird $9.99')
+    +'&body='+encodeURIComponent('Please reserve my early-bird spot. Email: '+email);
+  document.getElementById('reserveNote').textContent=
+    lang==='zh'?'已開啟你的郵件 App，寄出即完成預約。':'Your mail app should open — just hit send to reserve.';
+  e.preventDefault();return false;
+}
+setLang('en');render();
+</script>
+</body>
+</html>
