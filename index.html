@@ -108,15 +108,26 @@ footer{margin-top:64px;color:#a68d70;font-size:13px;text-align:center}
 data-zh="獨立開發者與一隻非常認真的貓製作。"></span></footer>
 </div>
 
+<script data-goatcounter="https://jugong-focus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-// ---- stats: local counters + UTM capture (aggregate via GoatCounter once enabled) ----
+// ---- stats: local counters + UTM capture + GoatCounter aggregate events ----
 function track(ev){
   try{
     var s=JSON.parse(localStorage.getItem('jugong_focus_stats')||'{}');
     s[ev]=(s[ev]||0)+1; s.last_at=new Date().toISOString();
     localStorage.setItem('jugong_focus_stats',JSON.stringify(s));
   }catch(e){}
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:ev,event:true});
+  // GoatCounter auto-counts the pageview; send named events (cta_click,
+  // reserve_click, timer_start, ...) explicitly. Retry briefly if the
+  // async count.js has not loaded yet so early clicks are not lost.
+  if(ev!=='pageview'){
+    var send=function(n){
+      if(window.goatcounter&&window.goatcounter.count)
+        window.goatcounter.count({path:ev,event:true});
+      else if(n<20)setTimeout(function(){send(n+1)},250);
+    };
+    send(0);
+  }
 }
 (function(){
   var q=new URLSearchParams(location.search);
@@ -125,10 +136,6 @@ function track(ev){
   });
   track('pageview');
 })();
-// To enable aggregate stats: create a free GoatCounter site and uncomment:
-// var s=document.createElement('script');s.async=true;
-// s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://YOURCODE.goatcounter.com/count';
-// document.head.appendChild(s);
 
 // ---- i18n ----
 var lang='en';
