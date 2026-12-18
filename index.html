@@ -20,6 +20,7 @@ h1{font-size:42px;line-height:1.15;margin:0 0 14px}h1 em{color:var(--deep);font-
 .cta{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin-top:18px}
 .cta small{font-weight:600;opacity:.9}
 .stage{background:var(--card);border:1px solid #f0e0c4;border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 32px rgba(200,130,40,.12)}
+.jugong-art{display:block;width:min(260px,72vw);height:300px;object-fit:cover;object-position:center 18%;margin:0 auto 8px;border-radius:20px}
 .timer{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px}
 .mode{color:var(--green);font-weight:700;letter-spacing:3px;text-transform:uppercase}
 .tbtns button{border:0;border-radius:999px;padding:10px 22px;margin:6px;cursor:pointer;font-weight:700;background:#ffe9d2}
@@ -56,21 +57,7 @@ footer{margin-top:64px;color:#a68d70;font-size:13px;text-align:center}
        data-zh="一次買斷，不訂閱。瀏覽器插件 + 手機版即將推出。"></p>
   </div>
   <div class="stage">
-    <!-- Jugong: CSS/SVG placeholder until final artwork is archived -->
-    <svg width="220" height="200" viewBox="0 0 220 200" role="img" aria-label="Jugong the orange cat">
-      <ellipse cx="110" cy="178" rx="62" ry="12" fill="#f3e2c7"/>
-      <path d="M62 58 L50 18 L88 38 Z" fill="#ff9a3d"/><path d="M158 58 L170 18 L132 38 Z" fill="#ff9a3d"/>
-      <path d="M64 50 L58 28 L80 40 Z" fill="#ffd9b0"/><path d="M156 50 L162 28 L140 40 Z" fill="#ffd9b0"/>
-      <circle cx="110" cy="86" r="56" fill="#ffb066"/>
-      <path d="M54 86 a56 56 0 0 0 112 0 a56 44 0 0 1 -112 0" fill="#fff6ea"/>
-      <path d="M88 34 q4 10 0 18 M110 30 q4 10 0 18 M132 34 q4 10 0 18" stroke="#e86a00" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <circle cx="88" cy="84" r="6" fill="#3a2a1c"/><circle cx="132" cy="84" r="6" fill="#3a2a1c"/>
-      <path d="M104 98 q6 5 12 0" stroke="#3a2a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <ellipse cx="110" cy="152" rx="46" ry="30" fill="#ffb066"/>
-      <ellipse cx="110" cy="158" rx="26" ry="20" fill="#fff6ea"/>
-      <rect x="96" y="128" width="28" height="20" rx="4" fill="#ff7a00"/>
-      <circle cx="110" cy="138" r="5" fill="#fff"/>
-    </svg>
+    <img class="jugong-art" src="assets/jugong.jpg" alt="Jugong the orange cat coworker">
     <div class="mode" id="modeLabel">Focus</div>
     <div class="timer" id="timer">25:00</div>
     <div class="tbtns">
