@@ -1,0 +1,55 @@
+:root {
+  color-scheme:light;
+  --cream:#FFF6E3;
+  --ink:#53342B;
+  --orange:#F07D1A;
+  --mint:#258472;
+  background:var(--cream);
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  margin:0; width:100%; height:100vh; height:100dvh;
+  display:grid; place-items:center; overflow:hidden; overscroll-behavior:none;
+  background-color:var(--cream);
+  background-image:linear-gradient(#d8944324 1px,transparent 1px),linear-gradient(90deg,#d8944324 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 35%,#fffcf2,transparent 78%);
+  background-size:32px 32px,32px 32px,cover; background-position:center;
+  font-family:system-ui,sans-serif;
+}
+#paper { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+#game {
+  width:min(100vw,56.25vh); width:min(100vw,56.25dvh);
+  position:relative; aspect-ratio:9/16;
+  touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  overflow:hidden; isolation:isolate; background:var(--cream);
+}
+#desk,#controls { position:absolute; inset:0; width:100%; height:100%; }
+#desk { display:block; cursor:grab; }
+#desk:focus-visible { outline:3px dashed var(--mint); outline-offset:-5px; border-radius:inherit; }
+#desk:active { cursor:grabbing; }
+#game[data-stage=focus] #desk { cursor:default; }
+#controls { pointer-events:none; }
+button {
+  position:absolute; display:block; margin:0; padding:0;
+  pointer-events:auto; appearance:none; background:transparent; border:0;
+  border-radius:16px; cursor:pointer; touch-action:manipulation;
+}
+button:disabled { cursor:default; }
+button[hidden] { display:none; }
+button:focus-visible { outline:3px solid var(--mint); outline-offset:1px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (min-aspect-ratio: 2/3) and (min-width: 530px) {
+  #game {
+    width:min(94vw,53vh); width:min(94vw,53dvh);
+    border-radius:clamp(17px,3.35vh,40px);
+    box-shadow:0 0 0 4px var(--ink),0 7px 0 3px var(--orange),0 10px 0 3px var(--ink),
+               0 19px 42px #8b4a1a38;
+    transform:translateY(-4px);
+  }
+}
+@media (max-aspect-ratio: 53/100) {
+  #game { border-radius:5.3vw; box-shadow:0 0 0 3px var(--ink),0 5px 0 3px #a56d40; }
+}
+@media (max-height: 490px) and (orientation:landscape) {
+  #game { box-shadow:0 0 0 2px var(--ink),0 3px 0 2px #b87443; transform:none; }
+}
